@@ -16,7 +16,7 @@ async def test_api(mock_airnowapi):
 
     assert data[0]['type'] == 'forecast'
     assert data[0]['mode'] == 'zipCode'
-    assert data[0]['when'] is None
+    assert data[0]['path'] == '/aq/forecast/current/'
 
     assert 'zipCode' in data[0]['query']
     assert data[0]['query']['zipCode'] == '90001'
@@ -33,7 +33,7 @@ async def test_api_with_session(mock_airnowapi):
 
     assert data[0]['type'] == 'forecast'
     assert data[0]['mode'] == 'zipCode'
-    assert data[0]['when'] is None
+    assert data[0]['path'] == '/aq/forecast/current/'
 
     assert 'zipCode' in data[0]['query']
     assert data[0]['query']['zipCode'] == '90001'

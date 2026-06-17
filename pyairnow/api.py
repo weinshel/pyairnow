@@ -64,12 +64,20 @@ class WebServiceAPI:
             wsErr = data['WebServiceError']
             if isinstance(wsErr, list) and len(wsErr) > 0:
                 if 'Message' in wsErr[0]:
-                    if wsErr[0]['Message'] == 'Invalid API key':
-                        raise InvalidKeyError(wsErr[0]['Message'])
-                    elif wsErr[0]['Message'] == 'Request not authenticated':
-                        raise InvalidKeyError(wsErr[0]['Message'])
+                    message = wsErr[0]['Message']
+                    if message == 'Invalid API key':
+                        raise InvalidKeyError(message)
+                    elif message == 'Request not authenticated':
+                        raise InvalidKeyError(message)
+                    elif message.startswith(
+                        'There are no observations available'
+                    ):
+                        # The current-observations endpoint reports an empty
+                        # location with an error envelope rather than an empty
+                        # list, so normalize it to EmptyResponseError.
+                        raise EmptyResponseError(message)
                     else:
-                        raise AirNowError(wsErr[0]['Message'])
+                        raise AirNowError(message)
                 else:
                     raise AirNowError(str(wsErr[0]))
             else:

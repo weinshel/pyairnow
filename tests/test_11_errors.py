@@ -45,6 +45,15 @@ async def test_api_empty_response(mock_airnowapi):
 
 
 @pytest.mark.asyncio
+async def test_api_no_observations(mock_airnowapi):
+    # The current-observations endpoint reports an empty location with a
+    # "no observations available" error envelope rather than an empty list.
+    client = WebServiceAPI(MOCK_API_KEY)
+    with pytest.raises(EmptyResponseError):
+        await client.observations.zipCode('99999')
+
+
+@pytest.mark.asyncio
 async def test_api_unexpected_error(mock_airnowapi):
     client = WebServiceAPI(MOCK_API_KEY)
     with pytest.raises(AirNowError) as exc_info:

@@ -5,6 +5,8 @@ from pyairnow import WebServiceAPI
 
 from .mock_api import MOCK_API_KEY
 
+FORECAST_PATH = '/aq/forecast/current/'
+
 
 @pytest.mark.asyncio
 async def test_api_forecast_zipcode(mock_airnowapi):
@@ -16,29 +18,10 @@ async def test_api_forecast_zipcode(mock_airnowapi):
 
     assert data[0]['type'] == 'forecast'
     assert data[0]['mode'] == 'zipCode'
-    assert data[0]['when'] is None
+    assert data[0]['path'] == FORECAST_PATH
 
     assert 'zipCode' in data[0]['query']
     assert data[0]['query']['zipCode'] == '90001'
-
-
-@pytest.mark.asyncio
-async def test_api_forecast_zipcode_distance(mock_airnowapi):
-    client = WebServiceAPI(MOCK_API_KEY)
-    data = await client.forecast.zipCode(90001, distance=100)
-
-    assert isinstance(data, list)
-    assert len(data) == 1
-
-    assert data[0]['type'] == 'forecast'
-    assert data[0]['mode'] == 'zipCode'
-    assert data[0]['when'] is None
-
-    assert 'zipCode' in data[0]['query']
-    assert data[0]['query']['zipCode'] == '90001'
-
-    assert 'distance' in data[0]['query']
-    assert data[0]['query']['distance'] == '100'
 
 
 @pytest.mark.asyncio
@@ -51,7 +34,7 @@ async def test_api_forecast_zipcode_date_str(mock_airnowapi):
 
     assert data[0]['type'] == 'forecast'
     assert data[0]['mode'] == 'zipCode'
-    assert data[0]['when'] is None
+    assert data[0]['path'] == FORECAST_PATH
 
     assert 'zipCode' in data[0]['query']
     assert data[0]['query']['zipCode'] == '90001'
@@ -73,7 +56,7 @@ async def test_api_forecast_zipcode_date_date(mock_airnowapi):
 
     assert data[0]['type'] == 'forecast'
     assert data[0]['mode'] == 'zipCode'
-    assert data[0]['when'] is None
+    assert data[0]['path'] == FORECAST_PATH
 
     assert 'zipCode' in data[0]['query']
     assert data[0]['query']['zipCode'] == '90001'
@@ -95,7 +78,7 @@ async def test_api_forecast_zipcode_date_datetime(mock_airnowapi):
 
     assert data[0]['type'] == 'forecast'
     assert data[0]['mode'] == 'zipCode'
-    assert data[0]['when'] is None
+    assert data[0]['path'] == FORECAST_PATH
 
     assert 'zipCode' in data[0]['query']
     assert data[0]['query']['zipCode'] == '90001'
@@ -114,36 +97,12 @@ async def test_api_forecast_ll(mock_airnowapi):
 
     assert data[0]['type'] == 'forecast'
     assert data[0]['mode'] == 'latLong'
-    assert data[0]['when'] is None
+    assert data[0]['path'] == FORECAST_PATH
 
     assert 'latitude' in data[0]['query']
     assert data[0]['query']['latitude'] == '34.053718'
     assert 'longitude' in data[0]['query']
     assert data[0]['query']['longitude'] == '-118.244842'
-
-
-@pytest.mark.asyncio
-async def test_api_forecast_ll_distance(mock_airnowapi):
-    client = WebServiceAPI(MOCK_API_KEY)
-    data = await client.forecast.latLong(
-        34.053718, -118.244842,
-        distance=120
-    )
-
-    assert isinstance(data, list)
-    assert len(data) == 1
-
-    assert data[0]['type'] == 'forecast'
-    assert data[0]['mode'] == 'latLong'
-    assert data[0]['when'] is None
-
-    assert 'latitude' in data[0]['query']
-    assert data[0]['query']['latitude'] == '34.053718'
-    assert 'longitude' in data[0]['query']
-    assert data[0]['query']['longitude'] == '-118.244842'
-
-    assert 'distance' in data[0]['query']
-    assert data[0]['query']['distance'] == '120'
 
 
 @pytest.mark.asyncio
@@ -159,7 +118,7 @@ async def test_api_forecast_ll_date_str(mock_airnowapi):
 
     assert data[0]['type'] == 'forecast'
     assert data[0]['mode'] == 'latLong'
-    assert data[0]['when'] is None
+    assert data[0]['path'] == FORECAST_PATH
 
     assert 'latitude' in data[0]['query']
     assert data[0]['query']['latitude'] == '34.053718'
@@ -183,7 +142,7 @@ async def test_api_forecast_ll_date_date(mock_airnowapi):
 
     assert data[0]['type'] == 'forecast'
     assert data[0]['mode'] == 'latLong'
-    assert data[0]['when'] is None
+    assert data[0]['path'] == FORECAST_PATH
 
     assert 'latitude' in data[0]['query']
     assert data[0]['query']['latitude'] == '34.053718'
@@ -207,7 +166,7 @@ async def test_api_forecast_ll_date_datetime(mock_airnowapi):
 
     assert data[0]['type'] == 'forecast'
     assert data[0]['mode'] == 'latLong'
-    assert data[0]['when'] is None
+    assert data[0]['path'] == FORECAST_PATH
 
     assert 'latitude' in data[0]['query']
     assert data[0]['query']['latitude'] == '34.053718'

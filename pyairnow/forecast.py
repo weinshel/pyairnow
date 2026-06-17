@@ -2,6 +2,11 @@
 from datetime import date as date_, datetime
 from typing import Callable, Coroutine, Optional, Union
 
+# Unified forecast endpoint (by zip code or latitude/longitude). Replaces the
+# retired aq/forecast/{zipCode,latLong} endpoints. A distance parameter is no
+# longer accepted.
+FORECAST_ENDPOINT = 'aq/forecast/current/'
+
 
 class Forecast:
     '''
@@ -16,9 +21,8 @@ class Forecast:
         zipCode: str,
         *,
         date: Optional[Union[date_, datetime, str]] = None,
-        distance: Optional[int] = None
     ) -> list:
-        '''Request current observation for zip code'''
+        '''Request forecast for zip code'''
         params: dict = dict(zipCode=zipCode)
         if date and isinstance(date, str):
             y, m, d = date.split('-')
@@ -27,11 +31,9 @@ class Forecast:
             params['date'] = date.date().isoformat()
         elif date and isinstance(date, date_):
             params['date'] = date.isoformat()
-        if distance:
-            params['distance'] = distance
 
         return await self._request(
-            'aq/forecast/zipCode',
+            FORECAST_ENDPOINT,
             params=params
         )
 
@@ -41,9 +43,8 @@ class Forecast:
         longitude: Optional[Union[float, str]] = None,
         *,
         date: Optional[Union[date_, datetime, str]] = None,
-        distance: Optional[int] = None,
-    ) -> None:
-        '''Request current observation for latitude/longitude'''
+    ) -> list:
+        '''Request forecast for latitude/longitude'''
         params: dict = dict(
             latitude=str(latitude),
             longitude=str(longitude),
@@ -55,10 +56,8 @@ class Forecast:
             params['date'] = date.date().isoformat()
         elif date and isinstance(date, date_):
             params['date'] = date.isoformat()
-        if distance:
-            params['distance'] = distance
 
         return await self._request(
-            'aq/forecast/latLong',
+            FORECAST_ENDPOINT,
             params=params
         )

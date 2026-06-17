@@ -1,6 +1,12 @@
 '''Retrieve a list of Current Observations'''
 from typing import Callable, Coroutine, Optional, Union
 
+# Unified current-observations endpoint (by zip code or latitude/longitude).
+# Replaces the retired aq/observation/{zipCode,latLong}/current endpoints. The
+# lookup boundary is now agency-controlled, so a distance parameter is no
+# longer accepted.
+OBSERVATION_ENDPOINT = 'aq/observation/current/ziplatLong'
+
 
 class Observations:
     '''
@@ -13,16 +19,12 @@ class Observations:
     async def zipCode(
         self,
         zipCode: str,
-        *,
-        distance: Optional[int] = None
     ) -> list:
         '''Request current observation for zip code'''
         params: dict = dict(zipCode=zipCode)
-        if distance:
-            params['distance'] = distance
 
         return await self._request(
-            'aq/observation/zipCode/current',
+            OBSERVATION_ENDPOINT,
             params=params
         )
 
@@ -30,18 +32,14 @@ class Observations:
         self,
         latitude: Optional[Union[float, str]] = None,
         longitude: Optional[Union[float, str]] = None,
-        *,
-        distance: Optional[int] = None,
     ) -> list:
         '''Request current observation for latitude/longitude'''
         params: dict = dict(
             latitude=str(latitude),
             longitude=str(longitude),
         )
-        if distance:
-            params['distance'] = distance
 
         return await self._request(
-            'aq/observation/latLong/current',
+            OBSERVATION_ENDPOINT,
             params=params
         )
